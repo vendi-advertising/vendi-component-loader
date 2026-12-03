@@ -10,7 +10,7 @@ final class VendiLayoutComponentLoader
 {
     public const SHARED_LAYOUT_FOLDER = 'layouts';
 
-    public static function load_layout_based_sub_component_with_state(string $layout, string $subComponentName, array $object_state = null): void
+    public static function load_layout_based_sub_component_with_state(string $layout, string $subComponentName, ?array $object_state = null): void
     {
         self::_do_load_layout_based_sub_component_with_state($layout, $subComponentName, $object_state);
     }
@@ -30,7 +30,7 @@ final class VendiLayoutComponentLoader
         self::_load_layout_based_component_with_state($layout, null);
     }
 
-    protected static function _do_load_layout_based_sub_component_with_state(string $layout, string $subComponentName, array $object_state = null): void
+    protected static function _do_load_layout_based_sub_component_with_state(string $layout, string $subComponentName, ?array $object_state = null): void
     {
 
         $componentDirectory = Path::join(get_template_directory(), self::SHARED_LAYOUT_FOLDER, $layout, 'layouts');
@@ -66,7 +66,7 @@ final class VendiLayoutComponentLoader
         echo "\n";
     }
 
-    protected static function _load_layout_based_component_with_state(string|array $layout, array $object_state = null): void
+    protected static function _load_layout_based_component_with_state(string|array $layout, ?array $object_state = null): void
     {
         $localName = is_string($layout) ? [$layout] : $layout;
 
