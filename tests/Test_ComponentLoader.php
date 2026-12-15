@@ -72,6 +72,30 @@ class Test_ComponentLoader extends test_base
         );
     }
 
+    public function test__load_component_component_with_state__legacy_fallback_passes_state()
+    {
+        // Regression for issue #5: with no v3/v2 hooks defined, the legacy
+        // branch must hand $object_state to the template.
+        $this->assertFalse(\function_exists('vendi_load_component_v3'));
+        $this->assertFalse(\function_exists('vendi_maybe_load_component_component_v2'));
+
+        $dir = Path::join($this->get_vfs_root()->url(), 'page-parts', 'component');
+        mkdir($dir, 0777, true);
+        file_put_contents(
+            Path::join($dir, 'test.php'),
+            '<?php echo $vendi_component_object_state[\'article\'] ?? \'missing\';'
+        );
+
+        $this->assertSame(
+            'hello',
+            $this->run_function_in_buffer_and_return(
+                function () {
+                    vendi_load_component_component_with_state('test', ['article' => 'hello']);
+                }
+            )
+        );
+    }
+
     public function test__load_component_by_folder__custom_extension__missing()
     {
         global $vendi_test_filters;

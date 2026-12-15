@@ -43,7 +43,7 @@ function vendi_load_component_component_with_state(string $name, array $object_s
     }
 
     // Legacy
-    VendiComponentLoader::load_component_component($name, $sub_folder);
+    VendiComponentLoader::load_component_component_with_state($name, $object_state, $sub_folder);
 }
 
 function vendi_load_loop_component_with_state(string $name, array $object_state, ?string $sub_folder = null): void
